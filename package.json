@@ -1,0 +1,12 @@
+{
+  "name": "climeri-catalogs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix viewer run dev",
+    "manifest": "node scripts/generate-manifest.mjs",
+    "build": "node scripts/build-site.mjs",
+    "preview": "node scripts/serve-site.mjs",
+    "test": "node --test tests/*.test.mjs viewer/tests/*.test.mjs"
+  }
+}

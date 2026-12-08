@@ -1,0 +1,80 @@
+description: 'ClimERI-France master catalog for all data pool catalogs available'
+
+plugins:
+  source:
+    - module: intake_esm
+
+sources:
+  CMIP6:
+    args:
+      obj: /modfs/catalogs/CMIP6.json
+    description: 'ClimERI-France CMIP6 data pool on disk including IPSL-CM datasets and ESGF replicas.'
+    driver:
+    - intake.open_esm_datastore
+  CMIP5:
+    args:
+      obj: /modfs/catalogs/CMIP5.json
+    description: 'ClimERI-France CMIP5 data pool on disk including IPSL-CM datasets and ESGF replicas.'
+    driver:
+    - intake.open_esm_datastore
+  CORDEX:
+    args:
+      obj: /modfs/catalogs/CORDEX-CMIP5.json
+    description: 'ClimERI-France CORDEX-CMIP5 data pool on disk including IPSL-CM datasets and ESGF replicas.'
+    driver:
+    - intake.open_esm_datastore
+  C3S-CMIP6:
+    args:
+      obj: /modfs/catalogs/C3S-CMIP6.json
+    description: 'ClimERI-France C3S-CMIP6.'
+    driver:
+    - intake.open_esm_datastore
+  C3S-CMIP5:
+    args:
+      obj: /modfs/catalogs/C3S-CMIP5.json
+    description: 'ClimERI-France C3S-CMIP5'
+    driver:
+    - intake.open_esm_datastore
+  C3S-CORDEX:
+    args:
+      obj: /modfs/catalogs/C3S-CORDEX.json
+    description: 'ClimERI-France C3S-CORDEX.'
+    driver:
+    - intake.open_esm_datastore
+  C3S-IPCC-AR6-Atlas:
+    args:
+      obj: /modfs/catalogs/C3S-IPCC-AR6-Atlas.json
+    description: 'ClimERI-France C3S-IPCC-AR6-Atlas.'
+    driver:
+    - intake.open_esm_datastore
+  EUCLIPSE:
+    args:
+      obj: /modfs/catalogs/EUCLIPSE.json
+    description: 'ClimERI-France EUCLIPSE.'
+    driver:
+    - intake.open_esm_datastore
+  GeoMIP:
+    args:
+      obj: /modfs/catalogs/GeoMIP.json
+    description: 'ClimERI-France GeoMIP.'
+    driver:
+    - intake.open_esm_datastore
+  LUCID:
+    args:
+      obj: /modfs/catalogs/LUCID.json
+    description: 'ClimERI-France LUCID.'
+    driver:
+    - intake.open_esm_datastore
+  PMIP3:
+    args:
+      obj: /modfs/catalogs/PMIP3.json
+    description: 'ClimERI-France PMIP3.'
+    driver:
+    - intake.open_esm_datastore
+  TAMIP:
+    args:
+      obj: /modfs/catalogs/TAMIP.json
+    description: 'ClimERI-France TAMIP.'
+    driver:
+    - intake.open_esm_datastore
+  

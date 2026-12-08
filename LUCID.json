@@ -1,0 +1,115 @@
+{
+  "esmcat_version":"0.1.0",
+  "id":"LUCID",
+  "description": "CLIMERI-France LUCID data catalog.",
+  "catalog_file": "/modfs/catalogs/LUCID.csv.gz",
+  "attributes": [
+    {
+      "column_name": "product",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "institute",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "model",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "experiment",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "time_frequency",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "realm",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "cmor_table",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "ensemble",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "version",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "variable",
+      "vocabulary": "https://pcmdi.llnl.gov/mips/cmip5/docs/cmip5_data_reference_syntax.pdf?id=72"
+    },
+    
+    {
+      "column_name": "period_start",
+      "vocabulary": ""
+    },
+    
+    {
+      "column_name": "period_end",
+      "vocabulary": ""
+    },
+    
+    {
+      "column_name": "climatology",
+      "vocabulary": ""
+    },
+    
+    {
+      "column_name": "latest",
+      "vocabulary": ""
+    }
+    ],
+  "assets": {
+    "column_name": "path",
+    "format": "netcdf"
+  },
+  "aggregation_control": {
+    "variable_column_name": "variable",
+    "groupby_attrs": [
+      "institute",
+      "model",
+      "experiment",
+      "time_frequency",
+      "realm",
+      "cmor_table"
+    ],
+    "aggregations": [
+      {
+        "type": "union",
+        "attribute_name": "variable"
+      },
+      {
+        "type": "join_existing",
+        "attribute_name": "period_start",
+        "options": { 
+          "dim": "time",
+          "coords": "minimal",
+          "compat": "override"
+        }
+      },
+      {
+        "type": "join_new",
+        "attribute_name": "ensemble",
+        "options": { 
+          "coords": "minimal",
+          "compat": "override"
+        }
+      }
+    ]
+  }
+}

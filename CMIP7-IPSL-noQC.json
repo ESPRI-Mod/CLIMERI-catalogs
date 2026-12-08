@@ -1,0 +1,100 @@
+{
+  "esmcat_version": "0.1.0",
+  "id": "CMIP7-IPSL-noQC",
+  "description": "CMIP7 model-production catalog parsed from filenames; assets exposed through ESPRI. Datasets are grouped by CMIP7 metadata, owner and model component. For YYYY or YYYYMM labels, dates are normalized to the first day. Full time labels remain available in the filenames in path.",
+  "catalog_file": "CMIP7-IPSL-noQC.csv.gz",
+  "attributes": [
+    {
+      "column_name": "mip_era",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "source",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "experiment",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "variant_label",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "region",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "frequency",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "variable",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "branding_suffix",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "grid_label",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "period_start",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "period_end",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "climatology",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "owner",
+      "vocabulary": ""
+    },
+    {
+      "column_name": "component",
+      "vocabulary": ""
+    }
+  ],
+  "assets": {
+    "column_name": "path",
+    "format": "netcdf"
+  },
+  "aggregation_control": {
+    "variable_column_name": "variable",
+    "groupby_attrs": [
+      "mip_era",
+      "owner",
+      "component",
+      "source",
+      "experiment",
+      "variant_label",
+      "region",
+      "frequency",
+      "variable",
+      "branding_suffix",
+      "grid_label"
+    ],
+    "aggregations": [
+      {
+        "type": "union",
+        "attribute_name": "variable"
+      },
+      {
+        "type": "join_existing",
+        "attribute_name": "path",
+        "options": {
+          "dim": "time",
+          "coords": "minimal",
+          "compat": "override"
+        }
+      }
+    ]
+  },
+  "last_updated": "2026-12-07T10:15:24.867315+00:00"
+}

@@ -1,0 +1,98 @@
+{
+  "esmcat_version": "0.1.0",
+  "id": "CMIP7",
+  "description": "CLIMERI-France CMIP7 data catalog. Explore climate controlled vocabularies, terms and their relationships with the ESGVOC frontend: https://esgvoc.ipsl.fr.",
+  "catalog_file": "/modfs/catalogs/CMIP7.csv.gz",
+  "attributes": [
+    {
+      "column_name": "mip_era"
+    },
+    {
+      "column_name": "activity"
+    },
+    {
+      "column_name": "institution"
+    },
+    {
+      "column_name": "source"
+    },
+    {
+      "column_name": "experiment"
+    },
+    {
+      "column_name": "variant_label"
+    },
+    {
+      "column_name": "region"
+    },
+    {
+      "column_name": "frequency"
+    },
+    {
+      "column_name": "variable"
+    },
+    {
+      "column_name": "branding_suffix"
+    },
+    {
+      "column_name": "grid_label"
+    },
+    {
+      "column_name": "directory_date"
+    },
+    {
+      "column_name": "period_start"
+    },
+    {
+      "column_name": "period_end"
+    },
+    {
+      "column_name": "climatology"
+    },
+    {
+      "column_name": "latest"
+    }
+  ],
+  "assets": {
+    "column_name": "path",
+    "format": "netcdf"
+  },
+  "aggregation_control": {
+    "variable_column_name": "variable",
+    "groupby_attrs": [
+      "activity",
+      "institution",
+      "source",
+      "experiment",
+      "variant_label",
+      "region",
+      "frequency",
+      "variable",
+      "branding_suffix",
+      "grid_label"
+    ],
+    "aggregations": [
+      {
+        "type": "union",
+        "attribute_name": "variable"
+      },
+      {
+        "type": "join_existing",
+        "attribute_name": "period_start",
+        "options": {
+          "dim": "time",
+          "coords": "minimal",
+          "compat": "override"
+        }
+      },
+      {
+        "type": "join_new",
+        "attribute_name": "variant_label",
+        "options": {
+          "coords": "minimal",
+          "compat": "override"
+        }
+      }
+    ]
+  }
+}
